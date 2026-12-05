@@ -375,6 +375,7 @@ textarea{resize:vertical;min-height:56px}
             <option>Korean Set Meal · 한정식 셋트</option>
             <option>Bibimbap Set · 비빔밥 셋트</option>
             <option>Gamjatang Set · 감자탕 셋트</option>
+            <option>Bossam Set · 보쌈 정식</option>
           </select>
         </div>
       </div>
@@ -414,6 +415,7 @@ textarea{resize:vertical;min-height:56px}
             <option>Korean Set Meal · 한정식 셋트</option>
             <option>Bibimbap Set · 비빔밥 셋트</option>
             <option>Gamjatang Set · 감자탕 셋트</option>
+            <option>Bossam Set · 보쌈 정식</option>
             <option>현장 주문 · Order on-site</option>
           </select>
         </div>
@@ -561,7 +563,7 @@ function slotHTML(time,period){
     recs.forEach(r=>{
       const typeBadge=r.type==='tour'?`<span class="res-type rt-tour">Tour</span>`:`<span class="res-type rt-walkin">Walk-in</span>`;
       const name=r.type==='tour'?r.company:r.name||'Walk-in';
-      const line2=r.type==='tour'?`Guide: ${r.guide} · ${r.menu}`:r.note||'—';
+      const line2=r.type==='tour'?`Guide: ${r.guide} · ${r.menu}`:[r.menu,r.note].filter(Boolean).join(' · ')||'—';
       const phone=r.phone?` · ☎ ${r.phone}`:'';
       const cname=r.type==='tour'&&r.name?` <span style="font-weight:400;color:var(--text3)">· ${r.name}</span>`:'';
       const note2=r.note&&r.type==='tour'?`<br><i class="ti ti-notes" style="font-size:11px"></i> ${r.note}`:'';
@@ -750,7 +752,7 @@ window.printDaily=function(){
     return recs.map((r,i)=>{
       const name=r.type==='tour'?r.company:r.name||'Walk-in';
       const guide=r.type==='tour'?r.guide:'—';
-      const menuNote=r.type==='tour'?r.menu:r.note||'—';
+      const menuNote=r.type==='tour'?r.menu:[r.menu,r.note].filter(Boolean).join(' · ')||'—';
       const phone=r.phone?`<br>☎ ${r.phone}`:'';
       const extraNote=r.note&&r.type==='tour'?`<br><i>${r.note}</i>`:'';
       const contactName=r.type==='tour'&&r.name?`<br><span style="font-weight:normal;color:#555">${r.name}</span>`:'';
@@ -1068,7 +1070,7 @@ function todaySlotHTML(time, period, today){
         : `<span class="res-type rt-walkin">Walk-in</span>`;
       const name  = r.type==='tour' ? r.company : r.name||'Walk-in';
       const guide = r.type==='tour' ? r.guide : '—';
-      const menu  = r.type==='tour' ? r.menu : r.note||'—';
+      const menu  = r.type==='tour' ? r.menu : [r.menu,r.note].filter(Boolean).join(' · ')||'—';
       const phone = r.phone ? ` · ☎ ${r.phone}` : '';
       rows += `<div class="res-row" style="align-items:center">
         <div>${typeBadge}</div>
